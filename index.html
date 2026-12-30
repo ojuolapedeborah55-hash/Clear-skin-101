@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLEAR — Understand Your Skin</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --blush: #F7E6E8;
+      --blush-dark: #D98A96;
+      --blue-soft: #E6F0F7;
+      --blue-accent: #5C89A8;
+      --text-main: #2B2D30;
+      --text-muted: #6E737A;
+      --border: #EFE8E4;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--cream); color: var(--text-main); padding-bottom: 88px; }
+
+    /* Shared Layout & Typography */
+    .screen { max-width: 500px; margin: auto; padding: 20px 18px; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden { display: none !important; }
+
+    .brand-mark { font-weight: 800; letter-spacing: 3px; font-size: 0.9rem; color: var(--blue-accent); text-transform: uppercase; }
+    h1 { font-size: 1.75rem; line-height: 1.25; margin: 10px 0; color: var(--text-main); font-weight: 700; }
+    h2 { font-size: 1.3rem; margin: 0 0 8px; color: var(--text-main); }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text-main); }
+    p { font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); margin: 0 0 14px; }
+
+    /* Cards & Pills */
+    .card { background: var(--white); border-radius: 22px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(43,45,48,0.03); }
+    .soft-blush { background: var(--blush); border: none; }
+    .soft-blue { background: var(--blue-soft); border: none; }
+    .pill { display: inline-block; background: var(--blue-soft); color: var(--blue-accent); font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 20px; margin-bottom: 8px; }
+
+    /* Buttons */
+    .btn { width: 100%; background: var(--blue-accent); color: white; border: none; padding: 15px; border-radius: 16px; font-size: 0.96rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-blush { background: var(--blush-dark); color: white; }
+    .btn-outline { background: var(--white); color: var(--text-main); border: 1.5px solid var(--border); }
+    .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+    .nav-row button { flex: 1; }
+
+    /* Welcome Cover */
+    .hero-visual {
+      width: 100%; height: 260px; border-radius: 26px; margin: 14px 0 20px;
+      background: linear-gradient(160deg, #F7E6E8 0%, #E6F0F7 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; border: 1px solid var(--white);
+    }
+    .hero-circle { width: 135px; height: 135px; border-radius: 50%; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; font-size: 3.4rem; box-shadow: 0 10px 25px rgba(217,138,150,0.2); }
+    .hero-caption { margin-top: 12px; font-size: 0.82rem; font-weight: 600; color: var(--blue-accent); background: rgba(255,255,255,0.85); padding: 6px 14px; border-radius: 20px; }
+
+    /* Quiz Options */
+    .step-bar { display: flex; gap: 6px; margin: 12px 0 20px; }
+    .step-dot { flex: 1; height: 5px; border-radius: 10px; background: var(--border); }
+    .step-dot.active { background: var(--blue-accent); }
+
+    .option-card {
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    }
+    .option-card.selected { border-color: var(--blue-accent); background: var(--blue-soft); }
+    .option-title { font-weight: 600; font-size: 0.94rem; display: block; }
+    .option-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    input[type="text"], input[type="email"] {
+      width: 100%; padding: 14px; border-radius: 14px; border: 1.5px solid var(--border);
+      font-size: 0.94rem; margin-bottom: 12px; background: var(--white);
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
+      border-top: 1px solid var(--border); display: flex; padding: 8px 4px 12px; z-index: 100;
+    }
+    nav.bottom-nav button {
+      flex: 1; background: none; border: none; color: var(--text-muted);
+      font-size: 0.72rem; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    nav.bottom-nav button.active { color: var(--blue-accent); font-weight: 700; }
+    .nav-ico { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. WELCOME COVER ==================== -->
+  <div id="screen-welcome" class="screen">
+    <div class="brand-mark">CLEAR</div>
+    <div class="hero-visual">
+      <div class="hero-circle">🧴✨</div>
+      <div class="hero-caption">Science-Led • Gentle • Personalized</div>
+    </div>
+    <h1>Understand Your Skin.<br>Care for It Better.</h1>
+    <p>Build a calm, personalized skincare routine backed by ingredient science, AI visual guidance, and barrier-first education.</p>
+    
+    <button class="btn" onclick="startOnboarding()">Get Started</button>
+    <div class="nav-row" style="margin-top:10px;">
+      <button class="btn btn-outline" onclick="openAuth('login')">Log In</button>
+      <button class="btn btn-outline" onclick="openAuth('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. AUTH SCREEN ==================== -->
+  <div id="screen-auth" class="screen hidden">
+    <div class="brand-mark">CLEAR</div>
+    <h1 id="authTitle" style="margin-top:16px;">Create Your Account</h1>
+    <p>Save your skin profile, routines, and progress safely on your device.</p>
+    <div class="card">
+      <input type="text" id="userNameInput" placeholder="Your First Name (e.g., Maya)" />
+      <input type="email" id="userEmailInput" placeholder="Email Address" />
+      <button class="btn" onclick="completeAuth()">Continue to Skin Profile →</button>
+    </div>
+    <button class="btn btn-outline" onclick="showScreen('screen-welcome')">← Back to Welcome</button>
+  </div>
+
+  <!-- ==================== 3. SKIN PROFILE ONBOARDING ==================== -->
+  <div id="screen-quiz" class="screen hidden">
+    <div class="brand-mark">PERSONAL SKIN PROFILE</div>
+    <div class="step-bar">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+
+    <!-- Step 1: Skin Type -->
+    <div id="quiz-1">
+      <h2>1. What is your skin type?</h2>
+      <p>Choose the option that best describes how your skin feels midday.</p>
+      <div id="skinTypeOptions"></div>
+    </div>
+
+    <!-- Step 2: Main Concerns -->
+    <div id="quiz-2" class="hidden">
+      <h2>2. What are your main skin concerns?</h2>
+      <p>Select one or more patterns you want to understand better.</p>
+      <div id="concernOptions"></div>
+    </div>
+
+    <!-- Step 3: Experience & Goals -->
+    <div id="quiz-3" class="hidden">
+      <h2>3. Experience & Skin Goals</h2>
+      <p>This helps us keep your routine gentle and safe.</p>
+      <div id="experienceOptions"></div>
+      <input type="text" id="skinGoalInput" placeholder="Your #1 goal (e.g., calm breakouts, fade dark marks)" style="margin-top:10px;" />
+    </div>
+
+    <!-- Step 4: Current Products & Sensitivities -->
+    <div id="quiz-4" class="hidden">
+      <h2>4. Sensitivities & Current Routine</h2>
+      <p>Tell us about ingredients that irritate your skin or products you already use.</p>
+      <div class="card">
+        <h3>Known Sensitivities</h3>
+        <input type="text" id="sensitivityInput" placeholder="e.g., Fragrance, high-strength acids, none" />
+        <h3>Current Products</h3>
+        <input type="text" id="currentProdInput" placeholder="e.g., Gentle cleanser, sunscreen" />
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" onclick="prevQuizStep()">BACK</button>
+      <button class="btn" id="quizNextBtn" onclick="nextQuizStep()">NEXT</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MAIN APP TABS ==================== -->
+  <div id="app-main" class="hidden">
+    
+    <!-- TAB 1: HOME -->
+    <div id="tab-home" class="screen">
+      <div class="brand-mark">CLEAR • HOME</div>
+      <h1 id="welcomeUserHeading">Hello, Beautiful</h1>
+      <p>Your personalized skincare education and routine hub.</p>
+
+      <div class="card soft-blue">
+        <span class="pill">YOUR SKIN PROFILE</span>
+        <h3 id="summarySkinType">Combination Skin</h3>
+        <p id="summaryConcerns" style="margin-bottom:10px;">Focus: Hyperpigmentation, Texture</p>
+        <button class="btn btn-outline" style="padding:10px; font-size:0.85rem;" onclick="startOnboarding()">Edit Skin Profile</button>
+      </div>
+
+      <div class="card">
+        <h3>📸 AI-Assisted Skin Check</h3>
+        <p>Upload or snap a clear photo to explore visible skin patterns and supportive ingredients.</p>
+        <button class="btn btn-blush" onclick="switchNav('analysis')">Start Visual Analysis</button>
+      </div>
+
+      <div class="card">
+        <h3>📚 Today's Skin Lesson</h3>
+        <p>Learn why protecting your skin barrier comes before using active treatments.</p>
+        <button class="btn btn-outline" onclick="switchNav('learn')">Open Education Centre</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: SKIN ANALYSIS -->
+    <div id="tab-analysis" class="screen hidden">
+      <div class="brand-mark">AI SKIN ANALYSIS</div>
+      <h1>Visual Skin Check</h1>
+      <p>Stage 3 will connect your live camera & AI pattern report here.</p>
+      <div class="card soft-blush">
+        <h3>Educational Notice</h3>
+        <p style="margin:0;">Photographs cannot establish a medical diagnosis. CLEAR provides educational observations only.</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: LEARN -->
+    <div id="tab-learn" class="screen hidden">
+      <div class="brand-mark">EDUCATION CENTRE</div>
+      <h1>Learn & Ingredients</h1>
+      <p>Stage 2 will unlock all 14 skin concern lessons and the searchable ingredient library right here.</p>
+    </div>
+
+    <!-- TAB 4: MY ROUTINE -->
+    <div id="tab-routine" class="screen hidden">
+      <div class="brand-mark">MY ROUTINE</div>
+      <h1>Morning & Evening</h1>
+      <p>Stage 3 will build your custom AM/PM routine based on your <strong id="routineTypeLabel">skin profile</strong>.</p>
+    </div>
+
+    <!-- TAB 5: PROFILE -->
+    <div id="tab-profile" class="screen hidden">
+      <div class="brand-mark">PROFILE & SETTINGS</div>
+      <h1 id="profileNameDisplay">Your Account</h1>
+      <div class="card">
+        <h3>Saved Skin Profile</h3>
+        <p id="profileDetailsText">Skin details saved locally on your device.</p>
+        <button class="btn btn-outline" onclick="startOnboarding()">Retake Skin Quiz</button>
+      </div>
+      <div class="card soft-blush">
+        <span class="pill">CLEAR PREMIUM • $10</span>
+        <h3>Unlock Advanced Insights</h3>
+        <p>Detailed AI skin reports, unlimited saved routines & ad-free learning.</p>
+        <button class="btn btn-blush" onclick="alert('Stage 4 will connect your $10 USD payment link here!')">Upgrade for $10</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+      <button class="active" id="nav-home" onclick="switchNav('home')"><span class="nav-ico">🏡</span>Home</button>
+      <button id="nav-analysis" onclick="switchNav('analysis')"><span class="nav-ico">📷</span>Skin Analysis</button>
+      <button id="nav-learn" onclick="switchNav('learn')"><span class="nav-ico">📖</span>Learn</button>
+      <button id="nav-routine" onclick="switchNav('routine')"><span class="nav-ico">🧴</span>My Routine</button>
+      <button id="nav-profile" onclick="switchNav('profile')"><span class="nav-ico">👤</span>Profile</button>
+    </nav>
+  </div>
+
+<script>
+  // User State
+  let profile = JSON.parse(localStorage.getItem('clear_profile') || 'null') || {
+    name: 'Friend',
+    skinType: 'Combination',
+    concerns: ['Uneven skin tone'],
+    experience: 'Beginner',
+    goal: 'Healthy, clear glow',
+    sensitivities: 'None',
+    products: 'Cleanser, Moisturizer'
+  };
+
+  let currentQuizStep = 1;
+
+  function showScreen(id) {
+    ['screen-welcome', 'screen-auth', 'screen-quiz', 'app-main'].forEach(s => {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+  }
+
+  function openAuth(mode) {
+    document.getElementById('authTitle').textContent = mode === 'login' ? 'Welcome Back' : 'Create Your Account';
+    showScreen('screen-auth');
+  }
+
+  function completeAuth() {
+    const nameVal = document.getElementById('userNameInput').value.trim();
+    if (nameVal) profile.name = nameVal;
+    saveProfile();
+    startOnboarding();
+  }
+
+  // Onboarding Quiz Setup
+  const skinTypes = [
+    { name: 'Oily', desc: 'Shiny T-zone and cheeks, prone to enlarged pores' },
+    { name: 'Dry', desc: 'Feels tight, flaky, or rough after washing' },
+    { name: 'Combination', desc: 'Oily forehead/nose with normal or dry cheeks' },
+    { name: 'Normal', desc: 'Balanced moisture, rarely irritated or overly shiny' },
+    { name: 'Sensitive', desc: 'Easily turns red, stings, or reacts to new products' }
+  ];
+
+  const concernList = [
+    'Acne & blemishes', 'Dark spots & hyperpigmentation', 'Post-acne marks',
+    'Closed comedones & blackheads', 'Dryness & dehydration', 'Excess oiliness',
+    'Uneven skin texture', 'Damaged skin barrier'
+  ];
+
+  const expLevels = ['Beginner (Keep it simple)', 'Intermediate (Know basic actives)', 'Experienced (Comfortable with routines)'];
+
+  function renderQuizOptions() {
+    document.getElementById('skinTypeOptions').innerHTML = skinTypes.map(t => `
+      <div class="option-card ${profile.skinType === t.name ? 'selected' : ''}" onclick="selectSkinType('${t.name}')">
+        <div><span class="option-title">${t.name}</span><span class="option-sub">${t.desc}</span></div>
+        <span>${profile.skinType === t.name ? '✓' : ''}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('concernOptions').innerHTML = concernList.map(c => `
+      <div class="option-card ${profile.concerns.includes(c) ? 'selected' : ''}" onclick="toggleConcern('${c}')">
+        <span class="option-title">${c}</span>
+        <span>${profile.concerns.includes(c) ? '✓' : '+'}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('experienceOptions').innerHTML = expLevels.map(e => `
+      <div class="option-card ${profile.experience === e ? 'selected' : ''}" onclick="selectExp('${e}')">
+        <span class="option-title">${e}</span>
+        <span>${profile.experience === e ? '✓' : ''}</span>
+      </div>
+    `).join('');
+  }
+
+  function selectSkinType(type) { profile.skinType = type; renderQuizOptions(); }
+  function toggleConcern(c) {
+    if (profile.concerns.includes(c)) profile.concerns = profile.concerns.filter(x => x !== c);
+    else profile.concerns.push(c);
+    renderQuizOptions();
+  }
+  function selectExp(e) { profile.experience = e; renderQuizOptions(); }
+
+  function startOnboarding() {
+    currentQuizStep = 1;
+    updateQuizUI();
+    renderQuizOptions();
+    showScreen('screen-quiz');
+  }
+
+  function updateQuizUI() {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('quiz-' + i).classList.toggle('hidden', i !== currentQuizStep);
+      document.getElementById('dot-' + i).classList.toggle('active', i <= currentQuizStep);
+    }
+    document.getElementById('quizNextBtn').textContent = currentQuizStep === 4 ? 'FINISH & SAVE' : 'NEXT';
+  }
+
+  function nextQuizStep() {
+    if (currentQuizStep === 3) {
+      const g = document.getElementById('skinGoalInput').value.trim();
+      if (g) profile.goal = g;
+    }
+    if (currentQuizStep < 4) {
+      currentQuizStep++;
+      updateQuizUI();
+    } else {
+      const sens = document.getElementById('sensitivityInput').value.trim();
+      const prod = document.getElementById('currentProdInput').value.trim();
+      if (sens) profile.sensitivities = sens;
+      if (prod) profile.products = prod;
+      saveProfile();
+      enterMainApp();
+    }
+  }
+
+  function prevQuizStep() {
+    if (currentQuizStep > 1) {
+      currentQuizStep--;
+      updateQuizUI();
+    } else {
+      showScreen('screen-welcome');
+    }
+  }
+
+  function saveProfile() {
+    localStorage.setItem('clear_profile', JSON.stringify(profile));
+  }
+
+  function enterMainApp() {
+    document.getElementById('welcomeUserHeading').textContent = `Hello, ${profile.name}`;
+    document.getElementById('profileNameDisplay').textContent = profile.name;
+    document.getElementById('summarySkinType').textContent = `${profile.skinType} Skin • ${profile.experience.split(' ')[0]}`;
+    document.getElementById('summaryConcerns').textContent = `Focus: ${profile.concerns.join(', ') || 'General Care'}`;
+    document.getElementById('routineTypeLabel').textContent = `${profile.skinType.toLowerCase()} skin`;
+    document.getElementById('profileDetailsText').innerHTML = `
+      <strong>Type:</strong> ${profile.skinType}<br>
+      <strong>Concerns:</strong> ${profile.concerns.join(', ')}<br>
+      <strong>Goal:</strong> ${profile.goal}<br>
+      <strong>Sensitivities:</strong> ${profile.sensitivities}
+    `;
+    showScreen('app-main');
+  }
+
+  function switchNav(tab) {
+    ['home', 'analysis', 'learn', 'routine', 'profile'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+    });
+  }
+
+  // Auto-open main app if profile already exists
+  if (localStorage.getItem('clear_profile')) {
+    enterMainApp();
+  }
+</script>
+</body>
+</html>
