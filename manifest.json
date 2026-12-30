@@ -1,0 +1,15 @@
+{
+  "name": "CLEAR — Skincare Education",
+  "short_name": "CLEAR",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#5C89A8",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
