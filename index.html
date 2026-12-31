@@ -17,62 +17,74 @@
       --text-main: #2B2D30;
       --text-muted: #6E737A;
       --border: #EFE8E4;
+      --warn-bg: #FFF5F5;
+      --warn-text: #9B2C2C;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--cream); color: var(--text-main); padding-bottom: 88px; }
+    body { margin: 0; background: var(--cream); color: var(--text-main); padding-bottom: 92px; }
 
-    /* Shared Layout & Typography */
-    .screen { max-width: 500px; margin: auto; padding: 20px 18px; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .screen { max-width: 520px; margin: auto; padding: 20px 18px; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .hidden { display: none !important; }
 
-    .brand-mark { font-weight: 800; letter-spacing: 3px; font-size: 0.9rem; color: var(--blue-accent); text-transform: uppercase; }
-    h1 { font-size: 1.75rem; line-height: 1.25; margin: 10px 0; color: var(--text-main); font-weight: 700; }
-    h2 { font-size: 1.3rem; margin: 0 0 8px; color: var(--text-main); }
-    h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text-main); }
-    p { font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); margin: 0 0 14px; }
+    .brand-mark { font-weight: 800; letter-spacing: 3px; font-size: 0.85rem; color: var(--blue-accent); text-transform: uppercase; }
+    h1 { font-size: 1.65rem; line-height: 1.25; margin: 8px 0 10px; color: var(--text-main); font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 0 0 8px; color: var(--text-main); }
+    h3 { font-size: 1.02rem; margin: 0 0 6px; color: var(--text-main); }
+    p { font-size: 0.9rem; line-height: 1.55; color: var(--text-muted); margin: 0 0 12px; }
 
-    /* Cards & Pills */
-    .card { background: var(--white); border-radius: 22px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(43,45,48,0.03); }
+    .card { background: var(--white); border-radius: 20px; padding: 18px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(43,45,48,0.03); }
     .soft-blush { background: var(--blush); border: none; }
     .soft-blue { background: var(--blue-soft); border: none; }
-    .pill { display: inline-block; background: var(--blue-soft); color: var(--blue-accent); font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 20px; margin-bottom: 8px; }
+    .pill { display: inline-block; background: var(--blue-soft); color: var(--blue-accent); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
 
-    /* Buttons */
-    .btn { width: 100%; background: var(--blue-accent); color: white; border: none; padding: 15px; border-radius: 16px; font-size: 0.96rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn { width: 100%; background: var(--blue-accent); color: white; border: none; padding: 14px; border-radius: 15px; font-size: 0.94rem; font-weight: 600; cursor: pointer; }
     .btn:active { transform: scale(0.98); }
     .btn-blush { background: var(--blush-dark); color: white; }
     .btn-outline { background: var(--white); color: var(--text-main); border: 1.5px solid var(--border); }
-    .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+    .nav-row { display: flex; gap: 10px; margin-top: 16px; }
     .nav-row button { flex: 1; }
 
-    /* Welcome Cover */
+    /* Cover & Quiz */
     .hero-visual {
-      width: 100%; height: 260px; border-radius: 26px; margin: 14px 0 20px;
+      width: 100%; height: 240px; border-radius: 24px; margin: 14px 0 18px;
       background: linear-gradient(160deg, #F7E6E8 0%, #E6F0F7 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; overflow: hidden; border: 1px solid var(--white);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--white);
     }
-    .hero-circle { width: 135px; height: 135px; border-radius: 50%; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; font-size: 3.4rem; box-shadow: 0 10px 25px rgba(217,138,150,0.2); }
-    .hero-caption { margin-top: 12px; font-size: 0.82rem; font-weight: 600; color: var(--blue-accent); background: rgba(255,255,255,0.85); padding: 6px 14px; border-radius: 20px; }
+    .hero-circle { width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .hero-caption { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: var(--blue-accent); background: rgba(255,255,255,0.9); padding: 5px 14px; border-radius: 20px; }
 
-    /* Quiz Options */
-    .step-bar { display: flex; gap: 6px; margin: 12px 0 20px; }
+    .step-bar { display: flex; gap: 6px; margin: 12px 0 18px; }
     .step-dot { flex: 1; height: 5px; border-radius: 10px; background: var(--border); }
     .step-dot.active { background: var(--blue-accent); }
 
     .option-card {
-      background: var(--white); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 14px 16px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 15px;
+      padding: 13px 15px; margin-bottom: 9px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
     }
     .option-card.selected { border-color: var(--blue-accent); background: var(--blue-soft); }
-    .option-title { font-weight: 600; font-size: 0.94rem; display: block; }
-    .option-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .option-title { font-weight: 600; font-size: 0.92rem; display: block; }
+    .option-sub { font-size: 0.78rem; color: var(--text-muted); }
 
-    input[type="text"], input[type="email"] {
-      width: 100%; padding: 14px; border-radius: 14px; border: 1.5px solid var(--border);
-      font-size: 0.94rem; margin-bottom: 12px; background: var(--white);
+    input[type="text"], input[type="email"], input[type="search"] {
+      width: 100%; padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--border);
+      font-size: 0.92rem; margin-bottom: 12px; background: var(--white);
     }
+
+    /* Learn Sub-Tabs & Lessons */
+    .sub-tabs { display: flex; background: var(--white); padding: 5px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .sub-tabs button { flex: 1; background: none; border: none; padding: 10px; border-radius: 12px; font-weight: 600; font-size: 0.86rem; color: var(--text-muted); cursor: pointer; }
+    .sub-tabs button.active { background: var(--blue-soft); color: var(--blue-accent); }
+
+    .topic-item {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .topic-num { font-size: 0.75rem; font-weight: 700; color: var(--blue-accent); background: var(--blue-soft); padding: 3px 8px; border-radius: 8px; margin-right: 10px; }
+    .lesson-section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .lesson-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .lesson-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue-accent); display: block; margin-bottom: 4px; }
+    .warn-box { background: var(--warn-bg); color: var(--warn-text); padding: 12px; border-radius: 12px; font-size: 0.84rem; line-height: 1.45; margin-top: 8px; }
 
     /* Bottom Navigation */
     nav.bottom-nav {
@@ -109,8 +121,8 @@
   <!-- ==================== 2. AUTH SCREEN ==================== -->
   <div id="screen-auth" class="screen hidden">
     <div class="brand-mark">CLEAR</div>
-    <h1 id="authTitle" style="margin-top:16px;">Create Your Account</h1>
-    <p>Save your skin profile, routines, and progress safely on your device.</p>
+    <h1 id="authTitle" style="margin-top:14px;">Create Your Account</h1>
+    <p>Save your skin profile, lessons, and routines safely on your device.</p>
     <div class="card">
       <input type="text" id="userNameInput" placeholder="Your First Name (e.g., Maya)" />
       <input type="email" id="userEmailInput" placeholder="Email Address" />
@@ -129,21 +141,18 @@
       <div class="step-dot" id="dot-4"></div>
     </div>
 
-    <!-- Step 1: Skin Type -->
     <div id="quiz-1">
       <h2>1. What is your skin type?</h2>
       <p>Choose the option that best describes how your skin feels midday.</p>
       <div id="skinTypeOptions"></div>
     </div>
 
-    <!-- Step 2: Main Concerns -->
     <div id="quiz-2" class="hidden">
       <h2>2. What are your main skin concerns?</h2>
       <p>Select one or more patterns you want to understand better.</p>
       <div id="concernOptions"></div>
     </div>
 
-    <!-- Step 3: Experience & Goals -->
     <div id="quiz-3" class="hidden">
       <h2>3. Experience & Skin Goals</h2>
       <p>This helps us keep your routine gentle and safe.</p>
@@ -151,7 +160,6 @@
       <input type="text" id="skinGoalInput" placeholder="Your #1 goal (e.g., calm breakouts, fade dark marks)" style="margin-top:10px;" />
     </div>
 
-    <!-- Step 4: Current Products & Sensitivities -->
     <div id="quiz-4" class="hidden">
       <h2>4. Sensitivities & Current Routine</h2>
       <p>Tell us about ingredients that irritate your skin or products you already use.</p>
@@ -175,8 +183,14 @@
     <!-- TAB 1: HOME -->
     <div id="tab-home" class="screen">
       <div class="brand-mark">CLEAR • HOME</div>
-      <h1 id="welcomeUserHeading">Hello, Beautiful</h1>
+      <h1 id="welcomeUserHeading">Hello, Friend</h1>
       <p>Your personalized skincare education and routine hub.</p>
+
+      <div id="installBanner" class="card soft-blush hidden">
+        <h3>📲 Install CLEAR App</h3>
+        <p style="margin-bottom:10px;">Add CLEAR to your phone's home screen for full-screen offline access.</p>
+        <button class="btn btn-blush" style="padding:10px;" onclick="triggerInstall()">Install on Phone</button>
+      </div>
 
       <div class="card soft-blue">
         <span class="pill">YOUR SKIN PROFILE</span>
@@ -186,41 +200,70 @@
       </div>
 
       <div class="card">
-        <h3>📸 AI-Assisted Skin Check</h3>
-        <p>Upload or snap a clear photo to explore visible skin patterns and supportive ingredients.</p>
-        <button class="btn btn-blush" onclick="switchNav('analysis')">Start Visual Analysis</button>
+        <h3>📚 14 Interactive Skin Lessons</h3>
+        <p>Explore step-by-step guides on acne, hyperpigmentation, barrier repair, and 13 key ingredients.</p>
+        <button class="btn" onclick="switchNav('learn')">Open Education Centre</button>
       </div>
 
       <div class="card">
-        <h3>📚 Today's Skin Lesson</h3>
-        <p>Learn why protecting your skin barrier comes before using active treatments.</p>
-        <button class="btn btn-outline" onclick="switchNav('learn')">Open Education Centre</button>
+        <h3>📸 AI-Assisted Skin Check</h3>
+        <p>Stage 3 will unlock live camera & photo visual analysis right here.</p>
+        <button class="btn btn-outline" onclick="switchNav('analysis')">Preview Skin Analysis</button>
       </div>
     </div>
 
-    <!-- TAB 2: SKIN ANALYSIS -->
+    <!-- TAB 2: SKIN ANALYSIS (STAGE 3) -->
     <div id="tab-analysis" class="screen hidden">
       <div class="brand-mark">AI SKIN ANALYSIS</div>
       <h1>Visual Skin Check</h1>
-      <p>Stage 3 will connect your live camera & AI pattern report here.</p>
+      <p>Coming in Stage 3: Snap or upload a face photo for AI-assisted visual pattern insights.</p>
       <div class="card soft-blush">
         <h3>Educational Notice</h3>
-        <p style="margin:0;">Photographs cannot establish a medical diagnosis. CLEAR provides educational observations only.</p>
+        <p style="margin:0;">Photographs cannot reliably establish a medical diagnosis. CLEAR provides educational observations only.</p>
       </div>
     </div>
 
-    <!-- TAB 3: LEARN -->
+    <!-- TAB 3: LEARN (EDUCATION CENTRE + INGREDIENT LIBRARY) -->
     <div id="tab-learn" class="screen hidden">
       <div class="brand-mark">EDUCATION CENTRE</div>
-      <h1>Learn & Ingredients</h1>
-      <p>Stage 2 will unlock all 14 skin concern lessons and the searchable ingredient library right here.</p>
+      <h1>Learn Your Skin</h1>
+
+      <div class="sub-tabs">
+        <button class="active" id="sub-concerns-btn" onclick="switchLearnMode('concerns')">14 Skin Concerns</button>
+        <button id="sub-ingredients-btn" onclick="switchLearnMode('ingredients')">Ingredient Library</button>
+      </div>
+
+      <!-- CONCERNS LIST VIEW -->
+      <div id="learn-concerns-list">
+        <p>Tap any skin concern to read an interactive lesson with safe care steps.</p>
+        <div id="concernsContainer"></div>
+      </div>
+
+      <!-- SINGLE LESSON READER VIEW (NEXT / BACK) -->
+      <div id="learn-lesson-reader" class="hidden">
+        <button class="btn btn-outline" style="padding:9px 14px; width:auto; margin-bottom:12px; font-size:0.84rem;" onclick="closeLesson()">← All 14 Concerns</button>
+        <div class="card" id="lessonCardContent"></div>
+        <div class="nav-row">
+          <button class="btn btn-outline" id="lessonPrevBtn" onclick="stepLesson(-1)">← BACK</button>
+          <button class="btn" id="lessonNextBtn" onclick="stepLesson(1)">NEXT →</button>
+        </div>
+      </div>
+
+      <!-- INGREDIENT LIBRARY VIEW -->
+      <div id="learn-ingredients-view" class="hidden">
+        <input type="search" id="ingredientSearch" placeholder="Search ingredient (e.g., Niacinamide, Salicylic)..." oninput="renderIngredients()" />
+        <div class="warn-box" style="margin-bottom:14px;">
+          <strong>🛡️ Young & Sensitive Skin Rule:</strong> Start with one active ingredient at a time, patch-test first, and always wear sunscreen during the day.
+        </div>
+        <div id="ingredientsContainer"></div>
+      </div>
     </div>
 
-    <!-- TAB 4: MY ROUTINE -->
+    <!-- TAB 4: MY ROUTINE (STAGE 3) -->
     <div id="tab-routine" class="screen hidden">
       <div class="brand-mark">MY ROUTINE</div>
       <h1>Morning & Evening</h1>
-      <p>Stage 3 will build your custom AM/PM routine based on your <strong id="routineTypeLabel">skin profile</strong>.</p>
+      <p>Coming in Stage 3: Your custom AM/PM routine builder tailored to your <strong id="routineTypeLabel">skin profile</strong>.</p>
     </div>
 
     <!-- TAB 5: PROFILE -->
@@ -251,7 +294,286 @@
   </div>
 
 <script>
-  // User State
+  // ==================== DATA: 14 SKIN CONCERNS ====================
+  const skinConcernsData = [
+    {
+      title: "1. Acne",
+      what: "Inflamed pimples, papules, or deeper bumps caused when hair follicles become clogged with oil and dead skin cells.",
+      causes: "Excess sebum production, clogged pores, C. acnes bacteria overgrowth, and localized inflammation.",
+      factors: "Hormonal fluctuations, stress, heavy pore-clogging cosmetics, friction from phones/pillowcases, and genetics.",
+      care: "Use a gentle pH-balanced cleanser, one targeted acne active, a non-comedogenic moisturizer, and daily sunscreen.",
+      help: "Salicylic acid, benzoyl peroxide (low strength 2.5–5%), azelaic acid, niacinamide, zinc.",
+      irritate: "Harsh physical scrubs, high-percentage alcohol toners, heavy coconut oil, and layering multiple strong acids.",
+      mistakes: "Popping or squeezing pimples, over-washing 4+ times a day, and skipping moisturizer (which triggers more oil).",
+      prevention: "Keep routines consistent for 8–12 weeks, wash pillowcases weekly, and avoid picking at healing spots."
+    },
+    {
+      title: "2. Hyperpigmentation",
+      what: "Patches of skin that appear darker than your natural surrounding skin tone due to excess melanin production.",
+      causes: "Overactive pigment-producing cells (melanocytes) triggered by UV rays, heat, or skin inflammation.",
+      factors: "Unprotected sun exposure, hormonal shifts, past breakouts, and skin friction.",
+      care: "Daily broad-spectrum SPF 30+ is mandatory—without sun protection, pigment-fading ingredients cannot work.",
+      help: "Vitamin C, azelaic acid, kojic acid, niacinamide, glycolic acid, lactic acid.",
+      irritate: "Unregulated bleaching creams, lemon juice, undiluted essential oils, and harsh abrasive scrubs.",
+      mistakes: "Skipping sunscreen on cloudy days or applying strong brightening acids every single night without barrier recovery.",
+      prevention: "Reapply sunscreen every 2 hours outdoors and treat breakouts gently before they leave deep pigment."
+    },
+    {
+      title: "3. Post-Acne Marks (PIH & PIE)",
+      what: "Flat brown spots (Post-Inflammatory Hyperpigmentation) or pink/red marks (Post-Inflammatory Erythema) left behind after a pimple heals.",
+      causes: "Skin inflammation during a breakout signals extra melanin (brown) or dilated tiny blood vessels (red/pink) during healing.",
+      factors: "Squeezing pimples, sun exposure on healing blemishes, and deeper skin tones (more prone to brown PIH).",
+      care: "Soothe residual inflammation first, protect with daily SPF, and slowly introduce gentle pigment-evening ingredients.",
+      help: "Azelaic acid, niacinamide, centella asiatica, vitamin C, panthenol, alpha arbutin.",
+      irritate: "Picking at scabs, harsh exfoliating brushes, and high-heat steam on red marks.",
+      mistakes: "Confusing flat post-acne marks with active pimples and drying them out with harsh spot treatments.",
+      prevention: "Use hydrocolloid pimple patches instead of squeezing, and apply SPF daily."
+    },
+    {
+      title: "4. Dark Spots",
+      what: "Localized areas of concentrated melanin (such as sun spots or age spots) often appearing on cheeks, forehead, and hands.",
+      causes: "Cumulative ultraviolet (UV) exposure over time stimulating localized clusters of melanin.",
+      factors: "Sun exposure without SPF, heat exposure, and natural skin aging.",
+      care: "Combine daily mineral or chemical sunscreen with antioxidant protection in the morning and gentle cell turnover at night.",
+      help: "Vitamin C, kojic acid, azelaic acid, lactic acid, niacinamide.",
+      irritate: "Irritating fragrances in sun-exposed skin, harsh physical peels, and unverified lightening products.",
+      mistakes: "Expecting dark spots to vanish in 3 days—melanin turnover naturally takes 4 to 12 weeks.",
+      prevention: "Wear wide-brimmed hats and broad-spectrum SPF 30–50 every morning."
+    },
+    {
+      title: "5. Closed Comedones",
+      what: "Small, flesh-colored or slightly white bumps under the skin surface that do not have an open pore.",
+      causes: "Dead skin cells and sebum trapped beneath a closed hair follicle opening.",
+      factors: "Rich or comedogenic moisturizers, heavy hair products transferring onto the forehead, and slow skin cell shedding.",
+      care: "Encourage gentle, regular exfoliation to bring trapped buildup to the surface without damaging the barrier.",
+      help: "Salicylic acid, lactic acid, glycolic acid, azelaic acid.",
+      irritate: "Heavy butters (like raw shea or cocoa butter on the face), thick silicones if prone to clogging, and squeezing.",
+      mistakes: "Trying to pop closed comedones—because there is no opening, squeezing forces inflammation deeper.",
+      prevention: "Use lightweight gel-cream moisturizers and cleanse thoroughly after sweating."
+    },
+    {
+      title: "6. Blackheads",
+      what: "Open pores clogged with oil and dead skin that turn dark at the surface when exposed to oxygen (not trapped dirt).",
+      causes: "Excess oil mixing with dead skin inside an open pore, oxidizing into a dark plug when air hits it.",
+      factors: "Oily T-zone, enlarged pores, humid weather, and incomplete makeup or sunscreen removal.",
+      care: "Use oil-soluble exfoliants that dissolve buildup inside the pore lining gently over time.",
+      help: "Salicylic acid (BHA), niacinamide, clay masks (once weekly), gentle oil cleansing.",
+      irritate: "Aggressive pore strips, sharp metal extractor tools used at home, and gritty walnut scrubs.",
+      mistakes: "Scrubbing harder—blackheads sit inside the pore, so surface scrubbing only irritates healthy skin.",
+      prevention: "Use salicylic acid 2–3 nights a week and niacinamide to help balance oil flow."
+    },
+    {
+      title: "7. Whiteheads",
+      what: "Small, round bumps with a white or yellowish center where trapped oil and dead skin sit just beneath a thin layer of skin.",
+      causes: "Blocked pores containing sebum and dead skin cells with mild localized congestion.",
+      factors: "Hormonal changes, occlusive skincare products, and irregular cleansing.",
+      care: "Cleanse gently, use targeted pore-clearing ingredients, and protect healing spots with hydrocolloid patches.",
+      help: "Salicylic acid, benzoyl peroxide, azelaic acid, niacinamide.",
+      irritate: "Poking with unsterilized needles, drying toothpaste hacks, and heavy oils.",
+      mistakes: "Over-drying the entire face with strong spot treatments instead of applying only where needed.",
+      prevention: "Keep a consistent, non-comedogenic morning and evening routine."
+    },
+    {
+      title: "8. Uneven Skin Tone",
+      what: "Skin that looks patchy, blotchy, or dull with subtle variations in redness, shadow, or pigmentation.",
+      causes: "A combination of mild sun damage, dryness, lingering inflammation, and sluggish surface cell renewal.",
+      factors: "Inconsistent sunscreen use, dehydration, pollution, and lack of sleep.",
+      care: "Focus on hydration, antioxidant defense, gentle chemical exfoliation (1–2x weekly), and daily sun protection.",
+      help: "Vitamin C, niacinamide, lactic acid, azelaic acid, hyaluronic acid.",
+      irritate: "Over-exfoliating every day, harsh soaps with high pH, and skipping moisturizer.",
+      mistakes: "Buying 5 brightening serums at once instead of mastering hydration + Vitamin C + SPF.",
+      prevention: "Protect skin from UV rays and oxidative stress every morning."
+    },
+    {
+      title: "9. Dryness",
+      what: "A skin type characterized by a natural lack of oil (lipids), leaving skin feeling rough, tight, or flaky.",
+      causes: "Underactive sebaceous (oil) glands unable to produce enough natural lipids to seal moisture in.",
+      factors: "Genetics, cold or dry weather, hot showers, aging, and harsh foaming cleansers.",
+      care: "Switch to a creamy, non-foaming cleanser and layer humectants under rich lipid-replenishing creams.",
+      help: "Ceramides, hyaluronic acid, panthenol, squalane, glycerin, shea butter.",
+      irritate: "Foaming sulfate cleansers, denatured alcohol, frequent clay masks, and strong retinoids/acids.",
+      mistakes: "Washing the face with hot water or cleansing twice in the morning when skin already lacks oil.",
+      prevention: "Apply moisturizer onto damp skin within 60 seconds of washing."
+    },
+    {
+      title: "10. Dehydration",
+      what: "A temporary skin condition where skin lacks water (even oily skin can be dehydrated!), causing fine crinkly lines and dullness.",
+      causes: "Rapid water loss through the top layer of skin (transepidermal water loss) faster than it is replaced.",
+      factors: "Air conditioning, dry climates, over-exfoliation, harsh cleansers, and low water intake.",
+      care: "Flood skin with water-binding humectants on damp skin, then lock them in with a barrier moisturizer.",
+      help: "Hyaluronic acid, panthenol, glycerin, centella asiatica, ceramides.",
+      irritate: "Applying hyaluronic acid onto bone-dry skin in dry air without sealing it with a moisturizer.",
+      mistakes: "Treating tight, shiny dehydrated skin like oily acne skin with harsh drying products.",
+      prevention: "Mist or leave skin slightly damp before applying hydrating serums and creams."
+    },
+    {
+      title: "11. Excess Oiliness",
+      what: "Overproduction of sebum that leaves skin looking shiny within an hour or two of washing.",
+      causes: "Overactive sebaceous glands stimulated by genetics, hormones, or rebound dryness from harsh products.",
+      factors: "Hot humid weather, puberty/hormones, stripping cleansers, and skipping moisturizer.",
+      care: "Use a gentle gel cleanser, oil-regulating ingredients, and a lightweight water-gel moisturizer.",
+      help: "Niacinamide, salicylic acid, zinc, green tea extract, lightweight hyaluronic acid.",
+      irritate: "Bar soaps, rubbing alcohol, heavy greasy creams, and blotting aggressively with rough paper.",
+      mistakes: "Skipping moisturizer—dehydrated oily skin actually pumps out even more oil to compensate.",
+      prevention: "Balance oil gently with niacinamide (2–5%) and oil-free gel hydration."
+    },
+    {
+      title: "12. Skin Texture",
+      what: "Rough, bumpy, or uneven skin surface that catches light irregularly instead of feeling smooth.",
+      causes: "Buildup of dead skin cells, clogged pores, dehydration, or past acne scarring.",
+      factors: "Insufficient gentle exfoliation, sun damage, dry patches, and congestion.",
+      care: "Alternate hydrating barrier nights with gentle chemical exfoliation (1–3 nights per week).",
+      help: "Lactic acid, glycolic acid, salicylic acid, niacinamide, ceramides.",
+      irritate: "Rough sugar/salt face scrubs, daily acid peels, and using exfoliants on irritated skin.",
+      mistakes: "Exfoliating every single night—over-exfoliated skin becomes inflamed, shiny, and even bumpier.",
+      prevention: "Keep skin well-hydrated and exfoliate slowly (start once a week)."
+    },
+    {
+      title: "13. Sensitive Skin",
+      what: "Skin that reacts quickly with stinging, burning, redness, or itching when exposed to new products or weather shifts.",
+      causes: "Heightened nerve endings in the skin and a thinner or easily disrupted outer protective layer.",
+      factors: "Fragrance, essential oils, sudden temperature changes, harsh surfactants, and genetics.",
+      care: "Keep routines minimal (3–4 fragrance-free steps) and patch-test every new product on the jawline for 48 hours.",
+      help: "Centella asiatica, panthenol, ceramides, colloidal oatmeal, zinc.",
+      irritate: "Synthetic perfumes, essential oils (peppermint, citrus, lavender), strong acids, and witch hazel.",
+      mistakes: "Trying 5 trendy products at once without knowing which one triggers irritation.",
+      prevention: "Choose fragrance-free, hypoallergenic formulas with calming barrier ingredients."
+    },
+    {
+      title: "14. Damaged Skin Barrier",
+      what: "When your skin's outermost protective shield (stratum corneum) develops microscopic cracks, causing stinging, redness, flakiness, and sudden breakouts.",
+      causes: "Overusing exfoliating acids, retinoids, harsh scrubs, or stripping cleansers faster than skin can rebuild lipids.",
+      factors: "Layering too many actives, extreme weather, hot water, and skipping moisturizer.",
+      care: "STOP all exfoliants, retinoids, and Vitamin C for 2–4 weeks. Use only a gentle cleanser, soothing barrier cream, and SPF.",
+      help: "Ceramides, panthenol (Vitamin B5), centella asiatica, glycerin, petrolatum/shea sealants.",
+      irritate: "ALL acids (glycolic, salicylic, lactic), benzoyl peroxide, scrubs, fragrance, and foaming cleansers.",
+      mistakes: "Adding more acne treatments when barrier damage causes tiny irritation bumps.",
+      prevention: "Respect rest days between active treatments and never layer multiple strong actives together."
+    }
+  ];
+
+  // ==================== DATA: 13 INGREDIENTS ====================
+  const ingredientsData = [
+    {
+      name: "Niacinamide (Vitamin B3)",
+      does: "Strengthens the skin barrier, helps regulate excess oil, visibly refines pores, and softens uneven tone.",
+      helps: "Excess oiliness, enlarged pores, uneven skin tone, post-acne marks, weakened barrier.",
+      types: "All skin types (especially oily, combination, and blemish-prone).",
+      sideEffects: "Mild flushing or tiny bumps if used at very high concentrations (10%+).",
+      safeUse: "Start with 2% to 5% strength once or twice daily. Very safe for beginners and teens.",
+      avoidMix: "Generally plays well with everything; if skin is sensitive, avoid layering at the exact same time as strong pure Vitamin C or high-strength acids."
+    },
+    {
+      name: "Salicylic Acid (BHA)",
+      does: "An oil-soluble exfoliant that travels inside pores to dissolve trapped sebum and dead skin cells.",
+      helps: "Blackheads, whiteheads, closed comedones, acne, excess oiliness.",
+      types: "Oily, combination, and acne-prone skin.",
+      sideEffects: "Dryness, peeling, or irritation if used too frequently.",
+      safeUse: "Use 0.5% to 2% leave-on (2–3 nights/week) or as a gentle wash. Teens should start 1–2x weekly.",
+      avoidMix: "Do not combine in the same routine with glycolic/lactic acid, retinoids, or benzoyl peroxide."
+    },
+    {
+      name: "Glycolic Acid (AHA)",
+      does: "A small-molecule water-soluble acid that loosens dead surface skin cells for smoother texture and brighter tone.",
+      helps: "Skin texture, dark spots, hyperpigmentation, dullness.",
+      types: "Normal, dry, and resilient combination skin.",
+      sideEffects: "Stinging, redness, and increased sun sensitivity.",
+      safeUse: "Use 5% to 8% at night only, 1–2 times per week. Always wear SPF the next morning. Not ideal for young teens.",
+      avoidMix: "Never layer with salicylic acid, lactic acid, retinoids, or pure Vitamin C."
+    },
+    {
+      name: "Lactic Acid (AHA)",
+      does: "A gentler, larger-molecule exfoliating acid that smooths rough texture while attracting moisture.",
+      helps: "Dryness, uneven skin tone, mild texture, post-acne marks.",
+      types: "Dry, normal, and mildly sensitive skin.",
+      sideEffects: "Mild tingling or sun sensitivity if overused.",
+      safeUse: "Use 5% at night, 1–2 times per week, followed by moisturizer and morning sunscreen.",
+      avoidMix: "Avoid layering with other exfoliating acids, benzoyl peroxide, or retinoids."
+    },
+    {
+      name: "Hyaluronic Acid",
+      does: "A powerful humectant that binds water to the outer layers of skin for plump, bouncy hydration.",
+      helps: "Dehydration, dryness, tight skin, dullness.",
+      types: "All skin types, including sensitive and oily skin.",
+      sideEffects: "Can feel slightly drying if applied onto dry skin in very dry air without a moisturizer on top.",
+      safeUse: "Apply onto slightly damp skin morning and night, then immediately seal with moisturizer. Safe for all ages.",
+      avoidMix: "Safe to combine with virtually every skincare ingredient."
+    },
+    {
+      name: "Vitamin C (L-Ascorbic Acid / Derivatives)",
+      does: "An antioxidant that protects against environmental stress, supports collagen, and brightens dark spots.",
+      helps: "Dark spots, hyperpigmentation, uneven skin tone, dullness.",
+      types: "Normal, dry, and combination skin (use gentle derivatives for sensitive skin).",
+      sideEffects: "Tingling, redness, or oxidation irritation if formula is too acidic or expired (dark brown).",
+      safeUse: "Apply in the morning before moisturizer and sunscreen. Beginners can start with gentle Vitamin C derivatives.",
+      avoidMix: "Avoid layering directly with benzoyl peroxide (which deactivates it) or strong exfoliating acids."
+    },
+    {
+      name: "Kojic Acid",
+      does: "Helps slow down excess melanin production to gradually fade stubborn dark spots and post-acne marks.",
+      helps: "Hyperpigmentation, dark spots, post-acne marks.",
+      types: "Normal, oily, and combination skin.",
+      sideEffects: "Contact irritation, dryness, or redness if used too often.",
+      safeUse: "Use in low concentrations (1% or less) once daily or every other day, paired with strict daily SPF.",
+      avoidMix: "Do not layer with strong AHA/BHA exfoliants or benzoyl peroxide."
+    },
+    {
+      name: "Azelaic Acid",
+      does: "Calms visible redness, gently clears pores, and fades both brown post-acne marks and pink spots.",
+      helps: "Acne, post-acne marks, hyperpigmentation, uneven tone, sensitive/redness-prone skin.",
+      types: "All skin types, including sensitive and blemish-prone skin.",
+      sideEffects: "Mild temporary itching or tingling during the first week of use.",
+      safeUse: "Use 10% suspension once daily or every other day over moisturizer if sensitive. Safe for teens and adults.",
+      avoidMix: "Avoid stacking with strong glycolic or salicylic acids until skin adjusts."
+    },
+    {
+      name: "Ceramides",
+      does: "Essential skin-identical lipids that fill gaps between skin cells to seal in moisture and repair the barrier.",
+      helps: "Damaged skin barrier, dryness, sensitive skin, dehydration.",
+      types: "All skin types—especially dry, sensitive, or irritated skin.",
+      sideEffects: "Virtually none when formulated in non-comedogenic creams.",
+      safeUse: "Use morning and night every day. Safe for all ages.",
+      avoidMix: "Compatible with all skincare ingredients—ideal for buffering stronger actives."
+    },
+    {
+      name: "Panthenol (Pro-Vitamin B5)",
+      does: "Attracts hydration, soothes redness, and speeds up comfort and recovery for stressed skin.",
+      helps: "Damaged skin barrier, sensitive skin, dehydration, dryness.",
+      types: "All skin types.",
+      sideEffects: "Extremely rare; very well tolerated.",
+      safeUse: "Use daily in serums or moisturizers, morning and night. Safe for all ages.",
+      avoidMix: "Compatible with all skincare ingredients."
+    },
+    {
+      name: "Zinc (Zinc PCA / Zinc Oxide)",
+      does: "Calms skin inflammation, helps balance oil production, and (as Zinc Oxide) provides gentle UV protection.",
+      helps: "Acne, excess oiliness, sensitive skin, sun protection.",
+      types: "Oily, sensitive, and blemish-prone skin.",
+      sideEffects: "Mineral zinc oxide sunscreens can leave a slight white cast on deeper skin tones unless tinted.",
+      safeUse: "Use daily in serums (Zinc PCA) or mineral sunscreens (Zinc Oxide). Safe for all ages.",
+      avoidMix: "Compatible with all skincare ingredients."
+    },
+    {
+      name: "Benzoyl Peroxide",
+      does: "Targets acne-causing bacteria inside pores and helps clear inflamed pimples.",
+      helps: "Inflamed acne, whiteheads.",
+      types: "Oily and acne-prone skin.",
+      sideEffects: "Dryness, peeling, redness, and bleaches colored towels or pillowcases.",
+      safeUse: "Stick to gentle 2.5% to 5% strength (short-contact wash is best for teens/beginners). Avoid 10% high strength.",
+      avoidMix: "Never mix with Vitamin C, retinoids, or exfoliating acids in the same routine."
+    },
+    {
+      name: "Centella Asiatica (Cica)",
+      does: "A calming botanical extract rich in antioxidants that reduces visible redness and supports barrier healing.",
+      helps: "Sensitive skin, damaged skin barrier, post-acne redness.",
+      types: "All skin types, especially reactive or irritated skin.",
+      sideEffects: "Very rare; soothing and gentle.",
+      safeUse: "Use morning and night in toners, serums, or creams. Safe for all ages.",
+      avoidMix: "Compatible with all skincare ingredients."
+    }
+  ];
+
+  // ==================== APP STATE & NAVIGATION ====================
   let profile = JSON.parse(localStorage.getItem('clear_profile') || 'null') || {
     name: 'Friend',
     skinType: 'Combination',
@@ -263,6 +585,7 @@
   };
 
   let currentQuizStep = 1;
+  let currentLessonIndex = 0;
 
   function showScreen(id) {
     ['screen-welcome', 'screen-auth', 'screen-quiz', 'app-main'].forEach(s => {
@@ -282,7 +605,7 @@
     startOnboarding();
   }
 
-  // Onboarding Quiz Setup
+  // Onboarding Quiz
   const skinTypes = [
     { name: 'Oily', desc: 'Shiny T-zone and cheeks, prone to enlarged pores' },
     { name: 'Dry', desc: 'Feels tight, flaky, or rough after washing' },
@@ -290,13 +613,11 @@
     { name: 'Normal', desc: 'Balanced moisture, rarely irritated or overly shiny' },
     { name: 'Sensitive', desc: 'Easily turns red, stings, or reacts to new products' }
   ];
-
   const concernList = [
     'Acne & blemishes', 'Dark spots & hyperpigmentation', 'Post-acne marks',
     'Closed comedones & blackheads', 'Dryness & dehydration', 'Excess oiliness',
     'Uneven skin texture', 'Damaged skin barrier'
   ];
-
   const expLevels = ['Beginner (Keep it simple)', 'Intermediate (Know basic actives)', 'Experienced (Comfortable with routines)'];
 
   function renderQuizOptions() {
@@ -306,14 +627,12 @@
         <span>${profile.skinType === t.name ? '✓' : ''}</span>
       </div>
     `).join('');
-
     document.getElementById('concernOptions').innerHTML = concernList.map(c => `
       <div class="option-card ${profile.concerns.includes(c) ? 'selected' : ''}" onclick="toggleConcern('${c}')">
         <span class="option-title">${c}</span>
         <span>${profile.concerns.includes(c) ? '✓' : '+'}</span>
       </div>
     `).join('');
-
     document.getElementById('experienceOptions').innerHTML = expLevels.map(e => `
       <div class="option-card ${profile.experience === e ? 'selected' : ''}" onclick="selectExp('${e}')">
         <span class="option-title">${e}</span>
@@ -364,17 +683,11 @@
   }
 
   function prevQuizStep() {
-    if (currentQuizStep > 1) {
-      currentQuizStep--;
-      updateQuizUI();
-    } else {
-      showScreen('screen-welcome');
-    }
+    if (currentQuizStep > 1) { currentQuizStep--; updateQuizUI(); }
+    else showScreen('screen-welcome');
   }
 
-  function saveProfile() {
-    localStorage.setItem('clear_profile', JSON.stringify(profile));
-  }
+  function saveProfile() { localStorage.setItem('clear_profile', JSON.stringify(profile)); }
 
   function enterMainApp() {
     document.getElementById('welcomeUserHeading').textContent = `Hello, ${profile.name}`;
@@ -388,6 +701,8 @@
       <strong>Goal:</strong> ${profile.goal}<br>
       <strong>Sensitivities:</strong> ${profile.sensitivities}
     `;
+    renderConcernsList();
+    renderIngredients();
     showScreen('app-main');
   }
 
@@ -398,10 +713,101 @@
     });
   }
 
-  // Auto-open main app if profile already exists
-  if (localStorage.getItem('clear_profile')) {
-    enterMainApp();
+  // ==================== LEARN TAB LOGIC ====================
+  function switchLearnMode(mode) {
+    document.getElementById('sub-concerns-btn').classList.toggle('active', mode === 'concerns');
+    document.getElementById('sub-ingredients-btn').classList.toggle('active', mode === 'ingredients');
+    document.getElementById('learn-concerns-list').classList.toggle('hidden', mode !== 'concerns');
+    document.getElementById('learn-lesson-reader').classList.add('hidden');
+    document.getElementById('learn-ingredients-view').classList.toggle('hidden', mode !== 'ingredients');
   }
+
+  function renderConcernsList() {
+    document.getElementById('concernsContainer').innerHTML = skinConcernsData.map((item, idx) => `
+      <div class="topic-item" onclick="openLesson(${idx})">
+        <div><span class="topic-num">${idx + 1}/14</span><strong>${item.title.replace(/^\d+\.\s*/, '')}</strong></div>
+        <span style="color:var(--blue-accent); font-weight:bold;">Read →</span>
+      </div>
+    `).join('');
+  }
+
+  function openLesson(index) {
+    currentLessonIndex = index;
+    const item = skinConcernsData[index];
+    document.getElementById('learn-concerns-list').classList.add('hidden');
+    document.getElementById('learn-lesson-reader').classList.remove('hidden');
+
+    document.getElementById('lessonCardContent').innerHTML = `
+      <span class="pill">LESSON ${index + 1} OF 14</span>
+      <h2>${item.title}</h2>
+      <div class="lesson-section"><span class="lesson-label">What It Is</span><p style="margin:0;">${item.what}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Common Causes</span><p style="margin:0;">${item.causes}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Contributing Factors</span><p style="margin:0;">${item.factors}</p></div>
+      <div class="lesson-section"><span class="lesson-label">How to Care For It</span><p style="margin:0;">${item.care}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Ingredients That May Help</span><p style="margin:0; color:#2B6CB0; font-weight:600;">${item.help}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Ingredients That May Irritate</span><p style="margin:0; color:#9B2C2C;">${item.irritate}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Common Mistakes</span><p style="margin:0;">${item.mistakes}</p></div>
+      <div class="lesson-section"><span class="lesson-label">Prevention & Maintenance</span><p style="margin:0;">${item.prevention}</p></div>
+    `;
+
+    document.getElementById('lessonPrevBtn').disabled = (index === 0);
+    document.getElementById('lessonNextBtn').textContent = (index === skinConcernsData.length - 1) ? 'FINISH' : 'NEXT →';
+    window.scrollTo(0, 0);
+  }
+
+  function stepLesson(delta) {
+    const nextIdx = currentLessonIndex + delta;
+    if (nextIdx >= 0 && nextIdx < skinConcernsData.length) {
+      openLesson(nextIdx);
+    } else if (nextIdx >= skinConcernsData.length) {
+      closeLesson();
+    }
+  }
+
+  function closeLesson() {
+    document.getElementById('learn-lesson-reader').classList.add('hidden');
+    document.getElementById('learn-concerns-list').classList.remove('hidden');
+  }
+
+  function renderIngredients() {
+    const q = (document.getElementById('ingredientSearch').value || '').toLowerCase();
+    const filtered = ingredientsData.filter(i =>
+      i.name.toLowerCase().includes(q) || i.helps.toLowerCase().includes(q) || i.does.toLowerCase().includes(q)
+    );
+    document.getElementById('ingredientsContainer').innerHTML = filtered.map(ing => `
+      <div class="card">
+        <span class="pill">ACTIVE / SUPPORT INGREDIENT</span>
+        <h3>${ing.name}</h3>
+        <p><strong>What it does:</strong> ${ing.does}</p>
+        <p><strong>Helps with:</strong> ${ing.helps}</p>
+        <p><strong>Suitable for:</strong> ${ing.types}</p>
+        <p><strong>Safe use:</strong> ${ing.safeUse}</p>
+        <p style="font-size:0.84rem; color:#6E737A;"><strong>Possible side effects:</strong> ${ing.sideEffects}</p>
+        <div class="warn-box"><strong>⚠️ Mixing Note:</strong> ${ing.avoidMix}</div>
+      </div>
+    `).join('') || '<p>No matching ingredients found.</p>';
+  }
+
+  // PWA Install Prompt
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').classList.remove('hidden');
+  });
+
+  function triggerInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+      document.getElementById('installBanner').classList.add('hidden');
+    } else {
+      alert('Tap the 3 dots (⋮) at the top right of Chrome and select "Add to Home screen"!');
+    }
+  }
+
+  if (localStorage.getItem('clear_profile')) enterMainApp();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
